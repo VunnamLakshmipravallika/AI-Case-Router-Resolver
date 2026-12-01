@@ -1,38 +1,83 @@
-<!--  ----------------------------------------------------------------------  -->
-<!--  NOTE: Please add the following <META> element to your page <HEAD>.      -->
-<!--  If necessary, please modify the charset parameter to specify the        -->
-<!--  character set of your HTML page.                                        -->
-<!--  ----------------------------------------------------------------------  -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-Powered Support Ticket Router & Case Resolver</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: linear-gradient(135deg, #0f172a, #1e293b); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; color: #0f172a; }
+    .card { background: #ffffff; width: 100%; max-width: 520px; border-radius: 16px; padding: 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25); }
+    .badge { display: inline-block; background: #e0f2fe; color: #0369a1; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
+    h1 { font-size: 22px; font-weight: 700; margin-bottom: 8px; color: #0f172a; }
+    p.subtitle { font-size: 14px; color: #475569; margin-bottom: 24px; line-height: 1.5; }
+    .alert { display: none; background: #dcfce7; border: 1px solid #86efac; color: #166534; padding: 12px 16px; border-radius: 8px; font-size: 14px; margin-bottom: 20px; }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 6px; }
+    input[type="text"], input[type="email"], textarea {
+      width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, textarea:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+    textarea { resize: vertical; min-height: 100px; }
+    .hint { font-size: 12px; color: #64748b; margin-top: 6px; }
+    button {
+      width: 100%; background: #2563eb; color: #ffffff; border: none; border-radius: 8px; padding: 12px;
+      font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 8px; transition: background 0.2s;
+    }
+    button:hover { background: #1d4ed8; }
+    .footer { text-align: center; margin-top: 20px; font-size: 12px; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">Salesforce CRM + Apex AI Triage</span>
+    <h1>AI Support Ticket Router</h1>
+    <p class="subtitle">Submit a support request below. Our Salesforce Apex engine automatically analyzes sentiment, detects urgency, and routes your case.</p>
 
-<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=UTF-8">
+    <div id="successAlert" class="alert">
+      Ticket submitted successfully! Your case has been created and routed in Salesforce.
+    </div>
 
-<!--  ----------------------------------------------------------------------  -->
-<!--  NOTE: Please add the following <FORM> element to your page.             -->
-<!--  ----------------------------------------------------------------------  -->
+    <form action="https://salesforce.com" method="POST">
+      <input type="hidden" name="orgid" value="00Dg800000L9xhY" />
+      <input type="hidden" name="retURL" value="https://onrender.com" />
 
-<form action="https://webto.salesforce.com/servlet/servlet.WebToCase?encoding=UTF-8&orgId=00Dg800000L9xhY" method="POST">
+      <div class="form-group">
+        <label for="name">Contact Name</label>
+        <input id="name" maxlength="80" name="name" type="text" placeholder="Jane Doe" required />
+      </div>
 
-<input type=hidden name="orgid" value="00Dg800000L9xhY">
-<input type=hidden name="retURL" value="https://onrender.com">
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input id="email" maxlength="80" name="email" type="email" placeholder="jane@example.com" required />
+      </div>
 
-<!--  ----------------------------------------------------------------------  -->
-<!--  NOTE: These fields are optional debugging elements. Please uncomment    -->
-<!--  these lines if you wish to test in debug mode.                          -->
-<!--  <input type="hidden" name="debug" value=1>                              -->
-<!--  <input type="hidden" name="debugEmail"                                  -->
-<!--  value="vunnamlakshmipravallika@gmail.com">                              -->
-<!--  ----------------------------------------------------------------------  -->
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input id="phone" maxlength="40" name="phone" type="text" placeholder="+1 555-0199" />
+      </div>
 
-<label for="name">Contact Name</label><input  id="name" maxlength="80" name="name" size="20" type="text" /><br>
+      <div class="form-group">
+        <label for="subject">Subject</label>
+        <input id="subject" maxlength="80" name="subject" type="text" placeholder="e.g., System crash on login" required />
+      </div>
 
-<label for="email">Email</label><input  id="email" maxlength="80" name="email" size="20" type="text" /><br>
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" placeholder="Describe your issue in detail..." required></textarea>
+        <div class="hint">Tip: Include keywords like "crash", "error", or "outage" to trigger High Priority AI escalation.</div>
+      </div>
 
-<label for="phone">Phone</label><input  id="phone" maxlength="40" name="phone" size="20" type="text" /><br>
+      <button type="submit">Submit Support Ticket</button>
+    </form>
 
-<label for="subject">Subject</label><input  id="subject" maxlength="80" name="subject" size="20" type="text" /><br>
+    <div class="footer">Powered by Salesforce Apex &amp; Render</div>
+  </div>
 
-<label for="description">Description</label><textarea name="description"></textarea><br>
-
-<input type="submit" name="submit">
-
-</form>
+  <script>
+    if (new URLSearchParams(window.location.search).get("submitted") === "true") {
+      document.getElementById("successAlert").style.display = "block";
+    }
+  </script>
+</body>
+</html>
